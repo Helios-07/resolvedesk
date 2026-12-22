@@ -1,8 +1,7 @@
 [project]
 name = "resolvedesk"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "Multi-tenant AI-assisted helpdesk API: FastAPI, PostgreSQL + pgvector, Redis, Celery"readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.168.4",

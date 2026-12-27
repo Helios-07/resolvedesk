@@ -1,9 +1,14 @@
 [project]
 name = "resolvedesk"
 version = "0.1.0"
-description = "Multi-tenant AI-assisted helpdesk API: FastAPI, PostgreSQL + pgvector, Redis, Celery"readme = "README.md"
+description = "Multi-tenant AI-assisted helpdesk API: FastAPI, PostgreSQL + pgvector, Redis, Celery"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
     "fastapi>=0.168.4",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn[standard]>=0.58.0",
 ]

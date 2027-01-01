@@ -3,6 +3,8 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 from pwdlib import PasswordHash
+import hashlib
+import secrets
 
 from app.core.config import settings
 from app.core.exceptions import AuthenticationError
@@ -47,3 +49,13 @@ def decode_access_token(token: str) -> uuid.UUID:
     if payload.get("type") != "access":
         raise AuthenticationError("Invalid token")
     return uuid.UUID(payload["sub"])
+
+def generate_refresh_token() -> str:
+    """A long random string. Opaque: it means nothing by itself, unlike a JWT."""
+    return secrets.token_urlsafe(32)
+
+
+def hash_refresh_token(token: str) -> str:
+    """SHA-256 is enough here: the token is random, so it can't be guessed
+    like a password. A fast hash also keeps every refresh request quick."""
+    return hashlib.sha256(token.encode()).hexdigest()
